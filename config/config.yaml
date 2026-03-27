@@ -1,0 +1,55 @@
+# ============================================================
+# ATAC-seq Pancreas Pipeline Configuration
+# Data lives on Bridges-2 HPC
+# ============================================================
+
+# ---- Data paths (Bridges-2) --------------------------------
+human_atac_dir: "/ocean/projects/bio230007p/ikaplow/HumanAtac/pancreas"
+mouse_atac_dir: "/ocean/projects/bio230007p/ikaplow/MouseAtac/pancreas"
+
+human_genome_dir: "/ocean/projects/bio230007p/ikaplow/HumanGenomeInfo"
+mouse_genome_dir: "/ocean/projects/bio230007p/ikaplow/MouseGenomeInfo"
+
+alignments_dir: "/ocean/projects/bio230007p/ikaplow/Alignments"
+tf_motif_dir:  "/ocean/projects/bio230007p/ikaplow/CIS-BP_2.00"
+
+# ---- Reference genome files --------------------------------
+human_genome_fasta: "/ocean/projects/bio230007p/ikaplow/HumanGenomeInfo/hg38.fa"
+mouse_genome_fasta: "/ocean/projects/bio230007p/ikaplow/MouseGenomeInfo/mm10.fa"
+
+human_gtf: "/ocean/projects/bio230007p/ikaplow/HumanGenomeInfo/gencode.v43.annotation.gtf"
+mouse_gtf: "/ocean/projects/bio230007p/ikaplow/MouseGenomeInfo/gencode.vM33.annotation.gtf"
+
+# liftOver chain files (hg38 -> mm10 and reverse)
+chain_human_to_mouse: "/ocean/projects/bio230007p/ikaplow/Alignments/hg38ToMm10.over.chain.gz"
+chain_mouse_to_human: "/ocean/projects/bio230007p/ikaplow/Alignments/mm10ToHg38.over.chain.gz"
+
+# ---- Output directories ------------------------------------
+results_dir: "results"
+
+# ---- Parameters --------------------------------------------
+# QC thresholds (ENCODE standards)
+min_frip: 0.2          # fraction of reads in peaks
+min_tss_enrich: 5.0    # TSS enrichment score
+min_nrf: 0.8           # non-redundant fraction
+
+# Peak calling / merging
+merge_distance: 0      # bp to merge nearby peaks (0 = no merge)
+promoter_upstream: 2000
+promoter_downstream: 500
+
+# Liftover
+min_match: 0.95        # minimum sequence identity for liftOver
+
+# GO enrichment
+go_pvalue_cutoff: 0.05
+go_qvalue_cutoff: 0.2
+go_ont: ["BP", "MF", "CC"]   # biological process, molecular function, cellular component
+
+# TF motif scanning (FIMO)
+fimo_pvalue: 1e-4
+
+# Tissue label
+tissue: "pancreas"
+human_assembly: "hg38"
+mouse_assembly: "mm10"

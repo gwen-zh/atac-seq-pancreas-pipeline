@@ -1,0 +1,9 @@
+results/
+logs/
+*.log
+__pycache__/
+*.pyc
+.snakemake/
+*.Rout
+*.RData
+.DS_Store

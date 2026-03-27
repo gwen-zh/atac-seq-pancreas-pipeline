@@ -1,0 +1,47 @@
+# Snakemake SLURM profile for Bridges-2
+# Place this file at slurm/config.yaml
+# Run: snakemake --profile slurm/ --jobs 20 --configfile config/config.yaml
+
+cluster:
+  mkdir -p logs &&
+  sbatch
+    --partition={resources.partition}
+    --account=bio230007p
+    --nodes=1
+    --ntasks=1
+    --cpus-per-task={threads}
+    --mem={resources.mem_mb}M
+    --time={resources.runtime}
+    --output=logs/%j_{rule}.out
+    --error=logs/%j_{rule}.err
+    --job-name={rule}
+
+default-resources:
+  - partition=RM-shared
+  - mem_mb=8000
+  - runtime=120          # minutes
+  - threads=4
+
+set-threads:
+  run_fimo: 8
+  go_enrichment: 4
+
+set-resources:
+  run_fimo:
+    mem_mb: 32000
+    runtime: 240
+  go_enrichment:
+    mem_mb: 16000
+    runtime: 120
+  liftover_peaks:
+    mem_mb: 8000
+    runtime: 60
+
+restart-times: 1
+max-jobs-per-second: 10
+max-status-checks-per-second: 1
+latency-wait: 60
+jobs: 20
+keep-going: True
+rerun-incomplete: True
+printshellcmds: True
